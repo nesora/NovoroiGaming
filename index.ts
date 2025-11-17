@@ -6,7 +6,9 @@ import { seedData } from "@infrastructure/seed/seed-data";
 import { BonusEligibilityService } from "@domain/services/bonus-eligibility.service";
 import { CheckBonusEligibilityUseCase } from "@application/use-cases/check-bonus-eligibility.use-case";
 import { TrackWagerUseCase } from "@application/use-cases/track-wager.use-case";
+import { GetBonusSummaryUseCase } from "@application/use-cases/get-bonus-summary.use-case";
 import { createBonusRoutes } from "@interface/routes/bonus.routes";
+import { createAdminRoutes } from "@interface/routes/admin.routes";
 import { ConsoleLogger } from "@infrastructure/logger/console-logger";
 
 const app = express();
@@ -32,11 +34,19 @@ const checkBonusEligibilityUseCase = new CheckBonusEligibilityUseCase(
 
 const trackWagerUseCase = new TrackWagerUseCase(playerRepository, logger);
 
+const getBonusSummaryUseCase = new GetBonusSummaryUseCase(
+  playerRepository,
+  brandRepository,
+  logger
+);
+
 // Setup routes
 app.use(
   "/api/v1/bonuses",
   createBonusRoutes(checkBonusEligibilityUseCase, trackWagerUseCase)
 );
+
+app.use("/api/v1/admin", createAdminRoutes(getBonusSummaryUseCase));
 
 // Seed data and start server
 seedData(brandRepository, playerRepository)

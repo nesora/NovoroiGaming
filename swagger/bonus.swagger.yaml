@@ -141,3 +141,61 @@ paths:
                     type: string
         "500":
           description: Internal server error
+
+  /api/v1/admin/bonuses/summary:
+    get:
+      summary: Get bonus status summary for a brand
+      tags:
+        - Admin
+      parameters:
+        - name: brand
+          in: query
+          required: true
+          schema:
+            type: string
+          description: The brand code (e.g., brand1, brand2)
+          example: "brand1"
+      responses:
+        "200":
+          description: Bonus status summary
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  not_started:
+                    type: number
+                    description: Count of players who haven't received welcome bonus yet
+                    example: 2
+                  active:
+                    type: number
+                    description: Count of players with active bonus (received but not completed)
+                    example: 1
+                  completed:
+                    type: number
+                    description: Count of players who have completed their bonus
+                    example: 0
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                  message:
+                    type: string
+        "404":
+          description: Brand not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                  message:
+                    type: string
+        "500":
+          description: Internal server error
