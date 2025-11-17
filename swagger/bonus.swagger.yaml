@@ -1,0 +1,77 @@
+paths:
+  /api/v1/bonuses/evaluate:
+    post:
+      summary: Evaluate bonus eligibility for a player
+      tags:
+        - Bonuses
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - playerId
+                - brandCode
+                - depositAmount
+              properties:
+                playerId:
+                  type: string
+                  description: The ID of the player
+                  example: "player-1"
+                brandCode:
+                  type: string
+                  description: The brand code (e.g., brand1, brand2)
+                  example: "brand1"
+                depositAmount:
+                  type: number
+                  description: The deposit amount
+                  example: 100
+      responses:
+        '200':
+          description: Bonus eligibility evaluation result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  eligible:
+                    type: boolean
+                    description: Whether the player is eligible for the bonus
+                  bonusAmount:
+                    type: number
+                    description: Calculated bonus amount
+                  totalWageringRequired:
+                    type: number
+                    description: Total wagering requirement
+                  remainingWagering:
+                    type: number
+                    description: Remaining wagering to unlock the bonus
+                  reason:
+                    type: string
+                    description: Reason if not eligible
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                  message:
+                    type: string
+        '404':
+          description: Player or brand not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                  message:
+                    type: string
+        '500':
+          description: Internal server error
+
