@@ -33,24 +33,34 @@ export async function seedData(
   await brandRepository.save(brand2);
 
   // Seed Players
+  // Calculate wagering requirements for examples:
+  // Brand1: 100% match, max 200, 30x -> deposit 200 = bonus 200, wagering 6000
+  // Brand2: 150% match, max 150, 35x -> deposit 100 = bonus 150, wagering 5250
   const players: Player[] = [
-    // player-1: brand1, VIP, 0 wagered, not received bonus
-    new Player("player-1", "brand1", "VIP", 0, false),
-    // player-2: brand1, regular, 500 wagered, not received bonus
-    new Player("player-2", "brand1", "regular", 500, false),
-    // player-3: brand2, VIP, 0 wagered, not received bonus
-    new Player("player-3", "brand2", "VIP", 0, false),
-    // player-4: brand1, regular, 0 wagered, already received bonus
-    new Player("player-4", "brand1", "regular", 0, true),
-    // player-5: brand2, regular, 1000 wagered, not received bonus (but brand2 only allows VIP)
-    new Player("player-5", "brand2", "regular", 1000, false),
+    // player-1: brand1, VIP, 0 wagered, not received bonus (can receive)
+    new Player("player-1", "brand1", "VIP", 0, false, 0, false),
+    // player-2: brand1, regular, received bonus 200 (wagering 6000), wagered 500, active bonus (cannot receive new)
+    new Player("player-2", "brand1", "regular", 500, true, 6000, true),
+    // player-3: brand1, VIP, 0 wagered, not received bonus (can receive)
+    new Player("player-3", "brand1", "VIP", 0, false, 0, false),
+    // player-4: brand2, regular, received bonus 200 (wagering 6000), wagered 6500, completed (cannot receive new)
+    new Player("player-4", "brand2", "regular", 6500, true, 6000, false),
+    // player-5: brand2, regular, 1000 wagered, not received bonus (but brand2 only allows VIP, so cannot receive)
+    new Player("player-5", "brand2", "regular", 1000, false, 0, false),
   ];
 
   console.log(" Seeding players:");
   for (const player of players) {
     await playerRepository.save(player);
+    const activeBonusStatus = player.hasActiveBonus
+      ? `Active (${
+          player.activeBonusWageringRequired - player.totalWagered
+        } remaining)`
+      : player.hasReceivedWelcomeBonus
+      ? "Completed"
+      : "None";
     console.log(
-      `  ✓ ${player.id} | Brand: ${player.brandId} | Segment: ${player.segment} | Wagered: ${player.totalWagered} | Bonus received: ${player.hasReceivedWelcomeBonus}`
+      ` ${player.id} | Brand: ${player.brandId} | Segment: ${player.segment} | Wagered: ${player.totalWagered} | Bonus: ${activeBonusStatus}`
     );
   }
   console.log(`\n Successfully seeded ${players.length} players\n`);
