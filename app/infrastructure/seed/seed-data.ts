@@ -1,9 +1,9 @@
-import { Brand } from "../../domain/entities/brand.entity";
-import { Player } from "../../domain/entities/player.entity";
-import { WelcomeDepositMatchRule } from "../../domain/value-objects/welcome-deposit-match-rule.value-object";
-import { PlayerSegment } from "../../domain/entities/player.entity";
-import { BrandRepository } from "../../domain/repositories/brand.repository";
-import { PlayerRepository } from "../../domain/repositories/player.repository";
+import { Brand } from "@domain/entities/brand.entity";
+import { Player } from "@domain/entities/player.entity";
+import { WelcomeDepositMatchRule } from "@domain/value-objects/welcome-deposit-match-rule.value-object";
+import { PlayerSegment } from "@domain/entities/player.entity";
+import { BrandRepository } from "@domain/repositories/brand.repository";
+import { PlayerRepository } from "@domain/repositories/player.repository";
 
 export async function seedData(
   brandRepository: BrandRepository,

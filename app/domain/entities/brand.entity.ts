@@ -1,4 +1,4 @@
-import { WelcomeDepositMatchRule } from "../value-objects/welcome-deposit-match-rule.value-object";
+import { WelcomeDepositMatchRule } from "@domain/value-objects/welcome-deposit-match-rule.value-object";
 
 export class Brand {
   constructor(

@@ -1,5 +1,5 @@
-import { Player } from '../../domain/entities/player.entity';
-import { PlayerRepository } from '../../domain/repositories/player.repository';
+import { Player } from '@domain/entities/player.entity';
+import { PlayerRepository } from '@domain/repositories/player.repository';
 
 export class InMemoryPlayerRepository implements PlayerRepository {
   private players: Map<string, Player> = new Map();

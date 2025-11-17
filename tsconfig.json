@@ -10,7 +10,14 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
-    "moduleResolution": "node"
+    "moduleResolution": "node",
+    "baseUrl": ".",
+    "paths": {
+      "@domain/*": ["app/domain/*"],
+      "@infrastructure/*": ["app/infrastructure/*"],
+      "@application/*": ["app/application/*"],
+      "@interface/*": ["app/interface/*"]
+    }
   },
   "include": ["**/*.ts"],
   "exclude": ["node_modules", "dist"]

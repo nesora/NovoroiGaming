@@ -1,5 +1,5 @@
-import { Brand } from '../../domain/entities/brand.entity';
-import { BrandRepository } from '../../domain/repositories/brand.repository';
+import { Brand } from '@domain/entities/brand.entity';
+import { BrandRepository } from '@domain/repositories/brand.repository';
 
 export class InMemoryBrandRepository implements BrandRepository {
   private brands: Map<string, Brand> = new Map();

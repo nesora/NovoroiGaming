@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "start": "ts-node index.ts",
-    "dev": "ts-node --watch index.ts"
+    "start": "ts-node -r tsconfig-paths/register index.ts",
+    "dev": "ts-node -r tsconfig-paths/register --watch index.ts"
   },
   "keywords": [],
   "author": "",
@@ -17,6 +17,7 @@
     "typescript": "^5.9.3"
   },
   "devDependencies": {
-    "@types/express": "^5.0.5"
+    "@types/express": "^5.0.5",
+    "tsconfig-paths": "^4.2.0"
   }
 }

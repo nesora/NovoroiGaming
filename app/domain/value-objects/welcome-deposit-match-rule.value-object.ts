@@ -1,4 +1,4 @@
-import { PlayerSegment } from '../entities/player.entity';
+import { PlayerSegment } from '@domain/entities/player.entity';
 
 export class WelcomeDepositMatchRule {
   constructor(

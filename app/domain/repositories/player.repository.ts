@@ -1,4 +1,4 @@
-import { Player } from '../entities/player.entity';
+import { Player } from '@domain/entities/player.entity';
 
 export interface PlayerRepository {
   findById(playerId: string): Promise<Player | null>;

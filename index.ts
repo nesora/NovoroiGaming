@@ -1,7 +1,7 @@
 import express from 'express';
-import { InMemoryBrandRepository } from './app/infrastructure/repositories/in-memory-brand.repository';
-import { InMemoryPlayerRepository } from './app/infrastructure/repositories/in-memory-player.repository';
-import { seedData } from './app/infrastructure/seed/seed-data';
+import { InMemoryBrandRepository } from '@infrastructure/repositories/in-memory-brand.repository';
+import { InMemoryPlayerRepository } from '@infrastructure/repositories/in-memory-player.repository';
+import { seedData } from '@infrastructure/seed/seed-data';
 
 const app = express();
 app.use(express.json());
