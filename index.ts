@@ -5,7 +5,9 @@ import { InMemoryPlayerRepository } from "@infrastructure/repositories/in-memory
 import { seedData } from "@infrastructure/seed/seed-data";
 import { BonusEligibilityService } from "@domain/services/bonus-eligibility.service";
 import { CheckBonusEligibilityUseCase } from "@application/use-cases/check-bonus-eligibility.use-case";
+import { TrackWagerUseCase } from "@application/use-cases/track-wager.use-case";
 import { createBonusRoutes } from "@interface/routes/bonus.routes";
+import { ConsoleLogger } from "@infrastructure/logger/console-logger";
 
 const app = express();
 app.use(express.json());
@@ -14,18 +16,27 @@ app.use(express.json());
 const brandRepository = new InMemoryBrandRepository();
 const playerRepository = new InMemoryPlayerRepository();
 
+// Create logger
+const logger = new ConsoleLogger();
+
 // Create domain service
 const bonusEligibilityService = new BonusEligibilityService();
 
-// Create use case
+// Create use cases
 const checkBonusEligibilityUseCase = new CheckBonusEligibilityUseCase(
   playerRepository,
   brandRepository,
-  bonusEligibilityService
+  bonusEligibilityService,
+  logger
 );
 
+const trackWagerUseCase = new TrackWagerUseCase(playerRepository, logger);
+
 // Setup routes
-app.use("/api/v1/bonuses", createBonusRoutes(checkBonusEligibilityUseCase));
+app.use(
+  "/api/v1/bonuses",
+  createBonusRoutes(checkBonusEligibilityUseCase, trackWagerUseCase)
+);
 
 // Seed data and start server
 seedData(brandRepository, playerRepository)

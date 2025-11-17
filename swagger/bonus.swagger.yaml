@@ -28,7 +28,7 @@ paths:
                   description: The deposit amount
                   example: 100
       responses:
-        '200':
+        "200":
           description: Bonus eligibility evaluation result
           content:
             application/json:
@@ -50,7 +50,7 @@ paths:
                   reason:
                     type: string
                     description: Reason if not eligible
-        '400':
+        "400":
           description: Invalid request
           content:
             application/json:
@@ -61,7 +61,7 @@ paths:
                     type: string
                   message:
                     type: string
-        '404':
+        "404":
           description: Player or brand not found
           content:
             application/json:
@@ -72,6 +72,72 @@ paths:
                     type: string
                   message:
                     type: string
-        '500':
+        "500":
           description: Internal server error
 
+  /api/v1/bonuses/{playerId}/wager:
+    post:
+      summary: Track cumulative wagers for a player's active bonus
+      tags:
+        - Bonuses
+      parameters:
+        - name: playerId
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The ID of the player
+          example: "player-2"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - wagerAmount
+              properties:
+                wagerAmount:
+                  type: number
+                  description: The wager amount to add to the player's cumulative wagering
+                  example: 1000
+      responses:
+        "200":
+          description: Wager tracking result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  remainingWagering:
+                    type: number
+                    description: Remaining wagering requirement to complete the bonus
+                    example: 4500
+                  isComplete:
+                    type: boolean
+                    description: Whether the bonus wagering requirement is complete
+                    example: false
+        "400":
+          description: Invalid request or player does not have an active bonus
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                  message:
+                    type: string
+        "404":
+          description: Player not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                  message:
+                    type: string
+        "500":
+          description: Internal server error

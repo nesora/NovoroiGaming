@@ -5,12 +5,14 @@ import { BonusEligibilityService } from "@domain/services/bonus-eligibility.serv
 import { Player } from "@domain/entities/player.entity";
 import { Brand } from "@domain/entities/brand.entity";
 import { WelcomeDepositMatchRule } from "@domain/value-objects/welcome-deposit-match-rule.value-object";
+import { Logger } from "@infrastructure/logger/logger.interface";
 
 describe("CheckBonusEligibilityUseCase", () => {
   let useCase: CheckBonusEligibilityUseCase;
   let playerRepository: jest.Mocked<PlayerRepository>;
   let brandRepository: jest.Mocked<BrandRepository>;
   let bonusEligibilityService: jest.Mocked<BonusEligibilityService>;
+  let logger: jest.Mocked<Logger>;
 
   beforeEach(() => {
     playerRepository = {
@@ -29,10 +31,18 @@ describe("CheckBonusEligibilityUseCase", () => {
       evaluateEligibility: jest.fn(),
     } as any;
 
+    logger = {
+      info: jest.fn(),
+      error: jest.fn(),
+      warn: jest.fn(),
+      debug: jest.fn(),
+    };
+
     useCase = new CheckBonusEligibilityUseCase(
       playerRepository,
       brandRepository,
-      bonusEligibilityService
+      bonusEligibilityService,
+      logger
     );
   });
 
